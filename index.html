@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lonely Planet, We Are Here to Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFF9F2;
+    --soft-blue: #D6EAF5;
+    --blue-mid: #5BA3C9;
+    --blue-deep: #1E6A9A;
+    --coral: #F28A6B;
+    --coral-light: #FCE8E0;
+    --sage: #8DAF8A;
+    --sage-light: #E5F0E4;
+    --gold: #E8B84B;
+    --gold-light: #FDF3D9;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--blue-deep);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    color: var(--text-mid); letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue-deep); }
+  .nav-cta {
+    background: var(--blue-deep); color: white;
+    border: none; border-radius: 100px;
+    padding: 0.55rem 1.4rem; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--blue-mid); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 68px 0 0;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 8%;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--coral);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 2rem; height: 1px; background: var(--coral);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    line-height: 1.08; letter-spacing: -0.03em;
+    color: var(--text-dark);
+    margin-bottom: 1.8rem;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--blue-deep);
+  }
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+    color: var(--text-mid); max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue-deep); color: white;
+    border: none; border-radius: 100px;
+    padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-mid); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text-dark);
+    border: 1px solid rgba(0,0,0,0.25); border-radius: 100px;
+    padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 400;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--blue-deep); color: var(--blue-deep); }
+
+  .hero-right {
+    position: relative;
+    background: var(--blue-deep);
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(91,163,201,0.4) 0%, transparent 70%);
+  }
+  .hero-illustration {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 480px;
+  }
+  /* Floating cards */
+  .float-card {
+    background: white; border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    animation: floatUp 3s ease-in-out infinite alternate;
+  }
+  .float-card-top {
+    margin-left: auto; margin-right: 0;
+    margin-bottom: 1.5rem;
+    width: fit-content; max-width: 260px;
+  }
+  .float-card-bottom {
+    margin-left: 0; margin-right: auto;
+    width: fit-content; max-width: 240px;
+    animation-delay: 1.5s;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+  }
+  .card-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.4rem; }
+  .card-value { font-size: 1.5rem; font-weight: 500; color: var(--text-dark); }
+  .card-sub { font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem; }
+  .card-dots {
+    display: flex; gap: 0.4rem; margin-bottom: 0.8rem;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .hero-center-graphic {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+    margin: 0 auto 1.5rem;
+  }
+  .big-symbol {
+    font-size: 5rem; line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .center-tag {
+    font-size: 0.8rem; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 8%;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--blue-deep);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.3rem; }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 8%; }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue-mid);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-eyebrow::before { content: ''; width: 1.5rem; height: 1px; background: var(--blue-mid); display: block; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15; letter-spacing: -0.025em;
+    margin-bottom: 1.2rem;
+  }
+  .section-body {
+    font-size: 1rem; font-weight: 300; line-height: 1.85;
+    color: var(--text-mid); max-width: 560px;
+  }
+
+  /* MISSION */
+  .mission { background: var(--warm-white); }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .mission-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .mission-card {
+    border-radius: 20px; padding: 1.8rem 1.5rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .mission-card-icon { font-size: 1.8rem; }
+  .mission-card-title { font-weight: 500; font-size: 0.95rem; }
+  .mission-card-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; }
+  .mc-blue { background: var(--soft-blue); }
+  .mc-coral { background: var(--coral-light); }
+  .mc-sage { background: var(--sage-light); }
+  .mc-gold { background: var(--gold-light); }
+  .mc-tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .mc-tall.mc-blue {
+    background: var(--blue-deep);
+    color: white; padding: 2rem;
+  }
+  .mc-tall.mc-blue .mission-card-title { color: white; font-size: 1.1rem; }
+  .mc-tall.mc-blue .mission-card-desc { color: rgba(255,255,255,0.7); }
+
+  /* ACTIVITIES */
+  .activities { background: var(--cream); }
+  .activities-intro { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; margin-bottom: 4rem; align-items: end; }
+  .activity-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .activity-card {
+    background: white; border-radius: 24px;
+    padding: 2.2rem; border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .activity-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+  .activity-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+  }
+  .ac-1::before { background: var(--blue-deep); }
+  .ac-2::before { background: var(--coral); }
+  .ac-3::before { background: var(--sage); }
+  .activity-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700; line-height: 1;
+    color: var(--border); margin-bottom: 1.2rem;
+  }
+  .activity-title { font-weight: 500; font-size: 1.1rem; margin-bottom: 0.8rem; }
+  .activity-items { list-style: none; }
+  .activity-items li {
+    font-size: 0.85rem; color: var(--text-mid); line-height: 1.6;
+    padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .activity-items li:last-child { border-bottom: none; }
+  .activity-items li::before { content: '→'; color: var(--blue-mid); font-size: 0.8rem; margin-top: 0.1rem; flex-shrink: 0; }
+
+  /* PRODUCTS */
+  .products { background: var(--blue-deep); color: white; }
+  .products .section-eyebrow { color: var(--soft-blue); }
+  .products .section-eyebrow::before { background: var(--soft-blue); }
+  .products .section-title { color: white; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .product-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 2.2rem;
+    transition: background 0.3s;
+  }
+  .product-card:hover { background: rgba(255,255,255,0.12); }
+  .product-emoji { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .product-name { font-weight: 500; font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .product-desc { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+  .qr-highlight {
+    margin-top: 3.5rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .qr-modules { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.2rem; }
+  .qr-module {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: rgba(255,255,255,0.06); border-radius: 10px;
+    padding: 0.7rem 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.8);
+  }
+  .qr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--soft-blue); flex-shrink: 0; }
+  .qr-visual {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
+  }
+  .qr-cell {
+    aspect-ratio: 1; border-radius: 2px;
+    background: rgba(255,255,255,0.7);
+  }
+  .qr-cell.qr-dark { background: rgba(255,255,255,0.15); }
+
+  /* TIMELINE */
+  .timeline-section { background: white; }
+  .timeline-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; }
+  .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 0.5rem; }
+  .timeline-item {
+    display: flex; gap: 1.5rem;
+    padding-bottom: 2.5rem; position: relative;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute;
+    left: 20px; top: 42px; bottom: 0; width: 1px;
+    background: var(--border);
+  }
+  .timeline-item:last-child::before { display: none; }
+  .tl-marker {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500; font-size: 0.8rem;
+  }
+  .tl-1 { background: var(--soft-blue); color: var(--blue-deep); }
+  .tl-2 { background: var(--coral-light); color: #8B3A20; }
+  .tl-3 { background: var(--sage-light); color: #2D5F2A; }
+  .tl-4 { background: var(--gold-light); color: #7A5A10; }
+  .tl-content { padding-top: 0.6rem; }
+  .tl-date { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.3rem; }
+  .tl-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .tl-desc { font-size: 0.83rem; color: var(--text-mid); line-height: 1.7; }
+  .impact-box {
+    background: var(--cream); border-radius: 24px; padding: 2.5rem;
+  }
+  .impact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 2rem;
+  }
+  .impact-item { display: flex; gap: 1rem; margin-bottom: 1.8rem; }
+  .impact-item:last-child { margin-bottom: 0; }
+  .impact-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .impact-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.75; }
+  .impact-text strong { color: var(--text-dark); font-weight: 500; display: block; margin-bottom: 0.2rem; }
+
+  /* JOIN US */
+  .join { background: var(--cream); text-align: center; padding: 7rem 8%; }
+  .join-inner { max-width: 640px; margin: 0 auto; }
+  .join .section-eyebrow { justify-content: center; }
+  .join .section-eyebrow::before { display: none; }
+  .join .section-title { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+  .join-desc { font-size: 1rem; color: var(--text-mid); line-height: 1.8; margin: 1.5rem 0 2.5rem; font-weight: 300; }
+  .join-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .tagline-row {
+    margin-top: 4rem;
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .tagline-chip {
+    background: white; border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.5rem 1.2rem;
+    font-size: 0.82rem; color: var(--text-mid);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,0.5);
+    padding: 3rem 8%; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: white; font-size: 1rem;
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 320px; }
+    .hero-left { padding: 4rem 8%; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .mission-grid, .activities-intro, .timeline-grid, .qr-highlight { grid-template-columns: 1fr; gap: 2rem; }
+    .activity-cards, .products-grid { grid-template-columns: 1fr; }
+    .mission-visual { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lonely Planet ✦</div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+  <a href="#join" class="nav-cta">Join Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Autism Awareness & Inclusion</div>
+    <h1 class="hero-title">
+      Lonely Planet,<br>
+      <em>We Are Here</em><br>
+      to Care.
+    </h1>
+    <p class="hero-desc">
+      Building a more inclusive society through creative, community-driven products that raise awareness, foster empathy, and create real pathways to connection.
+    </p>
+    <div class="hero-actions">
+      <a href="#mission" class="btn-primary">Explore Our Mission</a>
+      <a href="#join" class="btn-outline">Get Involved</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <div class="float-card float-card-top">
+        <div class="card-dots">
+          <div class="dot" style="background:#5BA3C9;"></div>
+          <div class="dot" style="background:#F28A6B;"></div>
+          <div class="dot" style="background:#8DAF8A;"></div>
+          <div class="dot" style="background:#E8B84B;"></div>
+        </div>
+        <div class="card-label">Community Reach</div>
+        <div class="card-value">Every Bag</div>
+        <div class="card-sub">carries a story of inclusion</div>
+      </div>
+
+      <div class="hero-center-graphic">
+        <div class="big-symbol">♾</div>
+        <div class="center-tag" style="color:rgba(255,255,255,0.5); font-size:0.8rem; letter-spacing:0.08em;">Autism Acceptance Symbol</div>
+      </div>
+
+      <div class="float-card float-card-bottom">
+        <div class="card-label">Products in Focus</div>
+        <div class="card-value">Totes · Sleeves</div>
+        <div class="card-sub">Daily use, organic awareness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item fade-in">
+    <div class="stat-num">1 in 100</div>
+    <div class="stat-label">People are on the autism spectrum worldwide</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num">5</div>
+    <div class="stat-label">QR code modules for education & connection</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Core product types reaching daily life</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Conversations sparked in everyday moments</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-grid">
+    <div>
+      <div class="section-eyebrow fade-in">Our Mission</div>
+      <h2 class="section-title fade-in">Building bridges,<br>not barriers.</h2>
+      <p class="section-body fade-in">
+        We believe every item we create is not just a practical accessory — it is a bridge of understanding between the public and the autism community. Through accessible, community-driven creative products, we raise awareness, foster empathy, and create meaningful pathways to social connection and employment.
+      </p>
+    </div>
+    <div class="mission-visual fade-in">
+      <div class="mission-card mc-blue mc-tall">
+        <div class="mission-card-icon">♾</div>
+        <div class="mission-card-title">Inclusive by Design</div>
+        <div class="mission-card-desc">Every colour, symbol, and story is crafted with and for the autism community.</div>
+      </div>
+      <div class="mission-card mc-coral">
+        <div class="mission-card-icon">🎨</div>
+        <div class="mission-card-title">Creative Expression</div>
+        <div class="mission-card-desc">Co-created with autistic artists and advocates.</div>
+      </div>
+      <div class="mission-card mc-sage">
+        <div class="mission-card-icon">🌱</div>
+        <div class="mission-card-title">Sustainable Impact</div>
+        <div class="mission-card-desc">Reusable products that grow awareness organically.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities" id="activities">
+  <div class="activities-intro">
+    <div>
+      <div class="section-eyebrow fade-in">Core Activities</div>
+      <h2 class="section-title fade-in">How we<br>make it happen.</h2>
+    </div>
+    <p class="section-body fade-in" style="align-self:end;">
+      From design to distribution, every step is driven by community collaboration, authentic storytelling, and a commitment to creating real-world change for autistic individuals and their families.
+    </p>
+  </div>
+
+  <div class="activity-cards">
+    <div class="activity-card ac-1 fade-in">
+      <div class="activity-num">01</div>
+      <div class="activity-title">Creative Product & Digital Design</div>
+      <ul class="activity-items">
+        <li>Visual storytelling through autism-friendly colours and symbols on tote bags and cup sleeves</li>
+        <li>QR Code Mini-Program linking to five key educational modules</li>
+        <li>Content co-creation with autistic creators and advocates</li>
+      </ul>
+    </div>
+    <div class="activity-card ac-2 fade-in">
+      <div class="activity-num">02</div>
+      <div class="activity-title">Collaborative Implementation</div>
+      <ul class="activity-items">
+        <li>Partnerships with cafes, bakeries, and retail stores for wide distribution</li>
+        <li>Career talks, skill-building workshops, and networking for autistic individuals</li>
+        <li>Personal stories shared via social media, video, and our mini-program</li>
+      </ul>
+    </div>
+    <div class="activity-card ac-3 fade-in">
+      <div class="activity-num">03</div>
+      <div class="activity-title">Launch & Community Engagement</div>
+      <ul class="activity-items">
+        <li>First batch of tote bags, cup sleeves, and shopping bags with themed accessories</li>
+        <li>Social media campaigns encouraging photo sharing and open conversation</li>
+        <li>Pop-up displays, workshops, and interactive community sessions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-eyebrow fade-in">Creative Merchandise</div>
+  <h2 class="section-title fade-in" style="color:white;">Everyday items,<br>extraordinary impact.</h2>
+
+  <div class="products-grid">
+    <div class="product-card fade-in">
+      <div class="product-emoji">👜</div>
+      <div class="product-name">Tote Bags</div>
+      <div class="product-desc">Carried everywhere, seen by everyone. Each design features autism-inclusive colours and symbols to spark curiosity and respectful conversation in daily life.</div>
+    </div>
+    <div class="product-card fade-in">
+      <div class="product-emoji">☕</div>
+      <div class="product-name">Cup Sleeves</div>
+      <div class="product-desc">Wrapped around your morning coffee, our cup sleeves share micro-stories of the autism community — a small moment of awareness over every sip.</div>
+    </div>
+    <div class="product-card fade-in">
+      <div class="product-emoji">🛍</div>
+      <div class="product-name">Shopping Bags</div>
+      <div class="product-desc">Reusable, practical, and powerful. These bags carry groceries and carry messages — distributed through partner stores and community hubs.</div>
+    </div>
+  </div>
+
+  <div class="qr-highlight fade-in">
+    <div>
+      <div style="font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.8rem;">QR Code Mini-Program</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; color:white; margin-bottom:0.5rem;">Scan to connect,<br>learn, and act.</h3>
+      <p style="font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.7; margin-bottom:1rem;">Every product embeds a QR code linking to five key modules that deepen understanding and community connection.</p>
+      <div class="qr-modules">
+        <div class="qr-module"><div class="qr-dot"></div>Autism knowledge & education</div>
+        <div class="qr-module"><div class="qr-dot" style="background:var(--coral);"></div>Volunteer stories</div>
+        <div class="qr-module"><div class="qr-dot" style="background:var(--sage);"></div>Autistic employment sharing</div>
+        <div class="qr-module"><div class="qr-dot" style="background:var(--gold);"></div>Product information</div>
+        <div class="qr-module"><div class="qr-dot" style="background:rgba(255,255,255,0.5);"></div>Sponsor recognition</div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem;">
+      <div style="background:white; border-radius:16px; padding:1.5rem;">
+        <div class="qr-visual" style="width:120px; gap:3px;">
+          <!-- QR code visual pattern -->
+          <script>
+            const cells = document.querySelectorAll('.qr-cell');
+            // purely decorative
+          </script>
+          <!-- Decorative QR pattern -->
+          <style>
+            .qr-grid { display:grid; grid-template-columns: repeat(9,1fr); gap:3px; width:120px; }
+            .q { width:100%; aspect-ratio:1; border-radius:1px; }
+            .q.b { background:#1E6A9A; }
+            .q.w { background:#e8e8e8; }
+          </style>
+          <div class="qr-grid">
+            <div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div>
+            <div class="q b"></div><div class="q w"></div><div class="q w"></div><div class="q w"></div><div class="q w"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q w"></div>
+            <div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q b"></div><div class="q w"></div>
+            <div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div>
+            <div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div>
+            <div class="q b"></div><div class="q w"></div><div class="q w"></div><div class="q w"></div><div class="q w"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q w"></div>
+            <div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div>
+            <div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q w"></div><div class="q b"></div>
+            <div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div><div class="q b"></div><div class="q b"></div><div class="q w"></div><div class="q b"></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:0.78rem; color:rgba(255,255,255,0.5); text-align:center;">Scan to explore our community</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="timeline-grid">
+    <div>
+      <div class="section-eyebrow fade-in">Timeline</div>
+      <h2 class="section-title fade-in">Our path forward.</h2>
+      <p class="section-body fade-in" style="margin-top:1rem;">
+        A phased, community-led rollout built for real-world impact and long-term scalability.
+      </p>
+    </div>
+    <div>
+      <div class="timeline fade-in">
+        <div class="timeline-item">
+          <div class="tl-marker tl-1">May</div>
+          <div class="tl-content">
+            <div class="tl-date">By May 2025</div>
+            <div class="tl-title">Design & Partner Recruitment</div>
+            <div class="tl-desc">Complete creative product design and recruit community partners — cafes, retail stores, and advocacy organizations.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-marker tl-2">Jun</div>
+          <div class="tl-content">
+            <div class="tl-date">June – July</div>
+            <div class="tl-title">Launch Mini-Program & First Products</div>
+            <div class="tl-desc">Launch the QR code mini-program and produce the first batch of tote bags, cup sleeves, and shopping bags.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-marker tl-3">Aug</div>
+          <div class="tl-content">
+            <div class="tl-date">August 1</div>
+            <div class="tl-title">Competition Review Submission</div>
+            <div class="tl-desc">Submit the full project for competition review with documented community impact and partner feedback.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-marker tl-4">Sep+</div>
+          <div class="tl-content">
+            <div class="tl-date">September & Beyond</div>
+            <div class="tl-title">Scale & Expand</div>
+            <div class="tl-desc">Scale based on community feedback, expand product lines, deepen partner networks across more cities.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-box fade-in" style="margin-top:2.5rem;">
+        <div class="impact-title">Why this model works</div>
+        <div class="impact-item">
+          <div class="impact-icon">📢</div>
+          <div class="impact-text">
+            <strong>Broader reach & viral potential</strong>
+            Tote bags and reusable items are carried and seen in daily life, creating continuous, organic awareness without any extra effort.
+          </div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">💚</div>
+          <div class="impact-text">
+            <strong>Accessible & widely accepted</strong>
+            Low-cost products that families and communities embrace — eliminating sustainability concerns of previous models.
+          </div>
+        </div>
+        <div class="impact-item">
+          <div class="impact-icon">🔗</div>
+          <div class="impact-text">
+            <strong>Long-term scalability</strong>
+            The model is replicable across cities and partners, with room to expand product lines and deepen impact over time.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN US -->
+<section class="join" id="join">
+  <div class="join-inner">
+    <div class="section-eyebrow fade-in" style="justify-content:center;">Get Involved</div>
+    <h2 class="section-title fade-in">
+      Every conversation<br>is a step forward.
+    </h2>
+    <p class="join-desc fade-in">
+      Join us in turning everyday moments into opportunities for connection. Whether you're a business owner, a volunteer, an autistic individual, or simply someone who cares — there is a place for you in this community.
+    </p>
+    <div class="join-actions fade-in">
+      <a href="mailto:hello@lonelyplanetcare.org" class="btn-primary">Partner With Us</a>
+      <a href="mailto:volunteer@lonelyplanetcare.org" class="btn-outline">Volunteer</a>
+    </div>
+    <div class="tagline-row fade-in">
+      <div class="tagline-chip">🎨 Autistic artists welcome</div>
+      <div class="tagline-chip">🏪 Partner businesses</div>
+      <div class="tagline-chip">🙌 Volunteers</div>
+      <div class="tagline-chip">💼 Inclusive employers</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lonely Planet, We Are Here to Care</div>
+  <div>Autism Awareness & Inclusion Project · 2025</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (entry.target.dataset.delay || 0) * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.dataset.delay = i % 4;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
